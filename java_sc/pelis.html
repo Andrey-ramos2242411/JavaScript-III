@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Películas</title>
+
+<style>
+  body {
+    font-family: Arial;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: #f9f9f9;
+  }
+
+  .card h3 {
+    margin: 0 0 5px 0;
+  }
+</style>
+</head>
+<body>
+
+<h2>Buscador de películas</h2>
+
+<input type="text" id="busqueda" placeholder="Buscar por cualquier campo">
+<button onclick="buscar()">Buscar</button>
+
+<div id="contenedor" class="grid"></div>
+
+<!-- Importamos tu archivo -->
+<script src="infopelis.js"></script>
+
+<script>
+// Contenedor donde se mostrarán las tarjetas
+const contenedor = document.getElementById("contenedor");
+
+/*
+Función que muestra una lista de películas en formato tarjeta
+*/
+function mostrarPeliculas(lista) {
+  contenedor.innerHTML = ""; // Limpiar contenido
+
+  lista.forEach(peli => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${peli.name}</h3>
+      <p><b>Año:</b> ${peli.year}</p>
+      <p><b>Género:</b> ${peli.style}</p>
+      <p><b>Director:</b> ${peli.director}</p>
+      <p><b>Actores:</b> ${peli.actors.join(", ")}</p>
+      <p><b>Oscars:</b> ${peli.oscars}</p>
+    `;
+
+    contenedor.appendChild(card);
+  });
+}
+
+/*
+Mostrar todas las películas al cargar la página
+*/
+mostrarPeliculas(films);
+
+/*
+Función de búsqueda
+Busca el texto en TODOS los campos de cada película
+*/
+function buscar() {
+  const texto = document.getElementById("busqueda").value.toLowerCase();
+
+  // Si está vacío → mostrar todas
+  if (texto === "") {
+    mostrarPeliculas(films);
+    return;
+  }
+
+  const filtradas = films.filter(peli => {
+
+    // Convertimos todos los valores del objeto a texto
+    return Object.values(peli).some(valor => {
+      return valor.toString().toLowerCase().includes(texto);
+    });
+
+  });
+
+  mostrarPeliculas(filtradas);
+}
+</script>
+
+</body>
+</html>
